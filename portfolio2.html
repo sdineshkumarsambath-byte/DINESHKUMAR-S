@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinesh Kumar | Portfolio</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:#111827;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 60px;
+z-index:1000;
+}
+
+nav h2{
+color:#38bdf8;
+cursor:pointer;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+}
+
+nav a:hover{ color:#38bdf8; }
+
+section{
+padding:120px 80px;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+/* HERO */
+.home{text-align:center;}
+
+.home img{
+width:230px;
+height:230px;
+border-radius:50%;
+border:6px solid #38bdf8;
+box-shadow:0 0 35px #38bdf8;
+margin-bottom:25px;
+cursor:pointer;
+}
+
+/* IMAGE MODAL */
+#previewModal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.95);
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:3000;
+}
+
+#previewModal img{
+width:300px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+.home-text{
+max-width:750px;
+margin:auto;
+line-height:1.8;
+font-size:18px;
+}
+
+/* SKILLS */
+.skills{
+margin-top:40px;
+text-align:center;
+}
+
+.skills span{
+background:#1e293b;
+padding:12px 20px;
+margin:10px;
+display:inline-block;
+border-radius:30px;
+}
+
+/* CARD */
+.project-card{
+background:#1e293b;
+padding:30px;
+margin-top:30px;
+border-radius:15px;
+}
+
+/* BUTTON */
+button{
+margin-top:15px;
+padding:10px 18px;
+border:none;
+background:#38bdf8;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{ background:#0ea5e9; }
+
+input, select{
+padding:8px;
+margin-top:8px;
+width:250px;
+}
+
+.score{ margin-top:15px; }
+
+/* STAR RATING */
+.stars span{
+font-size:30px;
+cursor:pointer;
+color:gray;
+}
+
+.stars span.active{
+color:gold;
+}
+
+/* HEART */
+.heart{
+position:fixed;
+top:-10px;
+color:red;
+font-size:22px;
+animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(100vh);opacity:0;}
+}
+
+#centerMessage{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:28px;
+font-weight:bold;
+background:rgba(0,0,0,0.95);
+padding:25px 50px;
+border-radius:12px;
+display:none;
+z-index:2000;
+animation:fadeInOut 4s forwards;
+}
+
+@keyframes fadeInOut{
+0%{opacity:0;}
+20%{opacity:1;}
+80%{opacity:1;}
+100%{opacity:0;}
+}
+
+footer{
+text-align:center;
+padding:25px;
+background:#111827;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2 onclick="scrollToTop()">Dinesh Kumar</h2>
+<div>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#review">Review</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="home">
+<img src="dinesh.jpg" id="profilePic" onclick="openPreview()">
+<div class="home-text">
+<p>WELCOME TO MY PORTFOLIO</p>
+<p>
+
+
+Hi I am Dinesh Kumar, a Python Full Stack Web API Developer passionate about building scalable and efficient web applications.
+I build responsive, scalable, and user-friendly web applications using modern web technologies. Passionate about coding, problem-solving, and continuously learning new technologies
+</p>
+</div>
+</section>
+
+<!-- IMAGE PREVIEW -->
+<div id="previewModal">
+<img id="previewImage">
+<input type="file" id="imageUpload" accept="image/*">
+<button onclick="changeImage()">Change Image</button>
+<button onclick="closePreview()">Close</button>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<h1 style="text-align:center;">About Me</h1>
+<p style="text-align:center;max-width:600px;margin:auto;">
+I am a motivated Python Full Stack Developer (Fresher) currently seeking an opportunity to start my career in web development. I have a strong foundation in front-end and back-end technologies and am eager to apply my skills in a real-world environment while continuously learning and growing as a developer.
+</p>
+
+<br><br>
+
+<h2 style="text-align:center;">Course Details</h2>
+<p style="text-align:center;max-width:600px;margin:auto;">
+Successfully completed <b>Python Full Stack Development</b> at Softlogic Systems Academy with hands-on experience in HTML, CSS, JavaScript, React, Python, SQL and REST API development.
+</p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h1 style="text-align:center;">Skills</h1>
+<div class="skills">
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+<span>React</span>
+<span>SQL</span>
+<span>Python</span>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h1 style="text-align:center;">Projects</h1>
+
+<div class="project-card">
+<h3>🤖 Dinesh AI Assistant</h3>
+<input type="text" id="aiInput" placeholder="Ask about skills, course, location...">
+<br>
+<button onclick="askAI()">Ask AI</button>
+<div class="score" id="aiResponse"></div>
+</div>
+
+<div class="project-card">
+<h3>🎧 DJ Event Management System</h3>
+
+<label>Event Type:</label><br>
+<select id="eventType">
+<option>Wedding</option>
+<option>Birthday</option>
+<option>College Fest</option>
+<option>Corporate Event</option>
+</select>
+
+<br><br>
+
+<label>DJ Company:</label><br>
+<select id="djCompany">
+<option value="15000">DJ Thunder Beats - ₹15000</option>
+<option value="20000">DJ Night Vibes - ₹20000</option>
+<option value="25000">DJ Royal Sound - ₹25000</option>
+<option value="30000">DJ Mega Bass - ₹30000</option>
+</select>
+
+<br><br>
+
+<label>Select Date:</label><br>
+<input type="date" id="eventDate">
+
+<br><br>
+
+<button onclick="bookDJ()">Book Now</button>
+<div class="score" id="bookingResult"></div>
+</div>
+
+</section>
+
+<!-- REVIEW -->
+<section id="review">
+<h1 style="text-align:center;">Rate My Portfolio</h1>
+<div class="stars" style="text-align:center;">
+<span onclick="rate(1)">★</span>
+<span onclick="rate(2)">★</span>
+<span onclick="rate(3)">★</span>
+<span onclick="rate(4)">★</span>
+<span onclick="rate(5)">★</span>
+</div>
+<div class="score" id="ratingResult" style="text-align:center;"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h1>Contact</h1>
+<p>📍 Address: Maduravoyal, Chennai</p>
+<p>📞 Phone: <a href="tel:9092186344" style="color:#38bdf8;">9092186344</a></p>
+<p>📧 Email: sdineshkumarsambath@gmail.com</p>
+<button onclick="downloadResume()">Download Resume</button>
+</section>
+
+<div id="centerMessage">
+Thank You For Downloading My Resume ❤️
+</div>
+
+<footer>
+© 2026 Dinesh Kumar | All Rights Reserved
+</footer>
+
+<script>
+
+function scrollToTop(){
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* IMAGE */
+function openPreview(){
+document.getElementById("previewModal").style.display="flex";
+document.getElementById("previewImage").src=
+document.getElementById("profilePic").src;
+}
+
+function closePreview(){
+document.getElementById("previewModal").style.display="none";
+}
+
+function changeImage(){
+let file=document.getElementById("imageUpload").files[0];
+if(file){
+let reader=new FileReader();
+reader.onload=function(e){
+document.getElementById("profilePic").src=e.target.result;
+document.getElementById("previewImage").src=e.target.result;
+}
+reader.readAsDataURL(file);
+}
+}
+
+/* AI */
+function askAI(){
+let input=document.getElementById("aiInput").value.toLowerCase();
+let response="";
+
+if(input.includes("skill")){
+response="Skilled in HTML, CSS, JavaScript, React, SQL and Python.";
+}
+else if(input.includes("course")){
+response="Completed Python Full Stack at Softlogic Systems Academy.";
+}
+else{
+response="Dinesh Kumar is a passionate Python Full Stack Developer.";
+}
+
+document.getElementById("aiResponse").innerText=response;
+}
+
+/* DJ */
+function bookDJ(){
+let event=document.getElementById("eventType").value;
+let price=document.getElementById("djCompany").value;
+let date=document.getElementById("eventDate").value;
+
+if(date===""){
+alert("Please select event date");
+return;
+}
+
+document.getElementById("bookingResult").innerHTML=
+"Booking Confirmed!<br>Event: "+event+"<br>Total Price: ₹"+price;
+}
+
+/* STAR */
+function rate(num){
+let stars=document.querySelectorAll(".stars span");
+stars.forEach((star,index)=>{
+star.classList.toggle("active", index < num);
+});
+document.getElementById("ratingResult").innerText=
+"Thank you for rating "+num+" star(s)";
+}
+
+/* RESUME */
+function downloadResume(){
+let msg=document.getElementById("centerMessage");
+msg.style.display="block";
+
+for(let i=0;i<50;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},4000);
+}
+
+setTimeout(()=>{msg.style.display="none";},4000);
+}
+
+</script>
+
+</body>
+</html>
